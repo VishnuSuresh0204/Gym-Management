@@ -44,10 +44,12 @@
                             </select>
                         </div>
 
-                        <input type="text" name="title" placeholder="Video Title" required>
+                        <input type="text" name="title" id="video_title" placeholder="Video Title" required
+                            pattern="[A-Za-z0-9\s-]{3,50}" title="Title must be 3-50 characters">
 
-                        <input type="url" name="youtube_link"
-                            placeholder="YouTube Video Link (e.g., https://www.youtube.com/watch?v=...)" required>
+                        <input type="url" name="youtube_link" id="youtube_link"
+                            placeholder="YouTube Video Link (e.g., https://www.youtube.com/watch?v=...)" required
+                            pattern="https?://.*youtube\.com/.*" title="Please enter a valid YouTube link">
 
                         <button type="submit" class="site-btn">Add Video</button>
                         <a href="/trainer_home/" class="btn btn-secondary ml-2">Cancel</a>

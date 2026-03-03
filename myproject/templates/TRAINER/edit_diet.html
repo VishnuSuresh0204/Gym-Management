@@ -39,8 +39,7 @@
                             <label for="user_id" class="text-white">Select User</label>
                             <select name="user_id" id="user_id" class="form-control" required>
                                 {% for user in users %}
-                                <option value="{{ user.id }}"
-                                    {% if user.id == diet.user.id %}selected{% endif %}>
+                                <option value="{{ user.id }}" {% if user.id==diet.user.id %}selected{% endif %}>
                                     {{ user.name }} ({{ user.email }})
                                 </option>
                                 {% endfor %}
@@ -48,30 +47,29 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="text-white">Diet Plan Title</label>
-                            <input type="text" name="title" class="form-control"
-                                   value="{{ diet.title }}"
-                                   placeholder="Enter diet plan title" required>
+                            <label class="text-white" for="diet_title">Diet Plan Title</label>
+                            <input type="text" name="title" id="diet_title" class="form-control"
+                                value="{{ diet.title }}" placeholder="Enter diet plan title" required
+                                pattern="[A-Za-z0-9\s-]{3,50}" title="Title must be 3-50 characters">
                         </div>
 
                         <div class="form-group">
-                            <label class="text-white">Description</label>
-                            <input type="text" name="description" class="form-control"
-                                   value="{{ diet.description }}"
-                                   placeholder="Enter description">
+                            <label class="text-white" for="description">Description (Optional)</label>
+                            <input type="text" name="description" id="description" class="form-control"
+                                value="{{ diet.description }}" placeholder="Enter description"
+                                pattern="[A-Za-z0-9\s-]{0,100}">
                         </div>
 
                         <div class="form-group">
-                            <label class="text-white">Meal Plan Details</label>
-                            <textarea name="meal_plan" class="form-control" rows="10"
-                                      placeholder="Example:
+                            <label class="text-white" for="meal_plan">Meal Plan Details</label>
+                            <textarea name="meal_plan" id="meal_plan" class="form-control" rows="10" placeholder="Example:
 Breakfast: Oats with fruits
 Lunch: Grilled chicken with vegetables
-Dinner: Fish with salad"
-                                      required>{{ diet.meal_plan }}</textarea>
+Dinner: Fish with salad" required minlength="20"
+                                title="Details must be at least 20 characters">{{ diet.meal_plan }}</textarea>
                         </div>
 
-                        
+
 
                         <div class="text-center">
                             <button type="submit" class="site-btn">Update Diet Plan</button>

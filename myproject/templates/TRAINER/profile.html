@@ -34,21 +34,27 @@
                     <form method="POST" enctype="multipart/form-data">
                         {% csrf_token %}
 
-                        <input type="text" name="name" value="{{ trainer.name }}" placeholder="Full Name" required>
+                        <input type="text" name="name" id="full_name" value="{{ trainer.name }}" placeholder="Full Name"
+                            required pattern="[A-Za-z\s]{3,50}"
+                            title="Name should contain only letters and spaces (3-50 chars)">
 
                         <input type="email" value="{{ trainer.email }}" placeholder="Email Address" readonly>
 
-                        <input type="text" name="phone" value="{{ trainer.phone }}" placeholder="Phone Number" required>
+                        <input type="tel" name="phone" id="phone" value="{{ trainer.phone }}" placeholder="Phone Number"
+                            required maxlength="10" pattern="[6-9]{1}[0-9]{9}"
+                            title="Enter a valid 10-digit mobile number starting with 6-9">
 
                         <textarea name="address" placeholder="Address" readonly>{{ trainer.address }}</textarea>
 
-                        <input type="text" name="specialization" value="{{ trainer.specialization }}"
-                            placeholder="Specialization" required>
+                        <input type="text" name="specialization" id="specialization"
+                            value="{{ trainer.specialization }}" placeholder="Specialization" required minlength="3"
+                            title="Specialization must be at least 3 characters">
 
                         <input type="number" name="experience" value="{{ trainer.experience }}"
                             placeholder="Experience (years)" readonly>
 
-                        <textarea name="bio" placeholder="Bio">{{ trainer.bio }}</textarea>
+                        <textarea name="bio" id="bio" placeholder="Bio" minlength="10"
+                            title="Bio must be at least 10 characters long">{{ trainer.bio }}</textarea>
 
                         <div class="form-group">
                             <label for="profile_picture">Profile Picture</label>

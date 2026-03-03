@@ -39,8 +39,7 @@
                             <label for="user_id" class="text-white">Select User</label>
                             <select name="user_id" id="user_id" class="form-control" required>
                                 {% for user in users %}
-                                <option value="{{ user.id }}"
-                                    {% if user.id == video.user.id %}selected{% endif %}>
+                                <option value="{{ user.id }}" {% if user.id==video.user.id %}selected{% endif %}>
                                     {{ user.name }} ({{ user.email }})
                                 </option>
                                 {% endfor %}
@@ -48,24 +47,24 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="text-white">Video Title</label>
-                            <input type="text" name="title" class="form-control"
-                                   value="{{ video.title }}"
-                                   placeholder="Enter video title" required>
+                            <label class="text-white" for="video_title">Video Title</label>
+                            <input type="text" name="title" id="video_title" class="form-control"
+                                value="{{ video.title }}" placeholder="Enter video title" required
+                                pattern="[A-Za-z0-9\s-]{3,50}" title="Title must be 3-50 characters">
                         </div>
 
                         <div class="form-group">
-                            <label class="text-white">Description</label>
-                            <textarea name="description" class="form-control" rows="4"
-                                      placeholder="Enter video description"
-                                      required>{{ video.description }}</textarea>
+                            <label class="text-white" for="description">Description</label>
+                            <textarea name="description" id="description" class="form-control" rows="4"
+                                placeholder="Enter video description" required minlength="10"
+                                title="Description must be at least 10 characters">{{ video.description }}</textarea>
                         </div>
 
                         <div class="form-group">
-                            <label class="text-white">YouTube Link</label>
-                            <input type="url" name="youtube_link" class="form-control"
-                                   value="{{ video.youtube_link }}"
-                                   placeholder="https://youtube.com/..." required>
+                            <label class="text-white" for="youtube_link">YouTube Link</label>
+                            <input type="url" name="youtube_link" id="youtube_link" class="form-control"
+                                value="{{ video.youtube_link }}" placeholder="https://youtube.com/..." required
+                                pattern="https?://.*youtube\.com/.*" title="Please enter a valid YouTube link">
                         </div>
 
                         <div class="text-center">

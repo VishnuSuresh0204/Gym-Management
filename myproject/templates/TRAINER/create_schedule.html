@@ -43,8 +43,10 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="text-white">Date</label>
-                            <input type="date" name="date" class="form-control" value="{{ today_val }}" required>
+                            <label class="text-white" for="schedule_date">Date</label>
+                            <input type="date" name="date" id="schedule_date" class="form-control"
+                                value="{{ today_val }}" min="{{ today_val }}" required
+                                title="Please select today or a future date">
                         </div>
 
                         <div class="row">
