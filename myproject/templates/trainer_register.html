@@ -32,102 +32,65 @@
                 </div>
 
                 {% if msg %}
-                    <div class="alert alert-danger text-center">
-                        {{ msg }}
-                    </div>
+                <div class="alert alert-danger text-center">
+                    {{ msg }}
+                </div>
                 {% endif %}
 
                 <div class="leave-comment">
-                    <form method="POST" enctype="multipart/form-data" novalidate>
+                    <form method="POST" enctype="multipart/form-data">
                         {% csrf_token %}
 
                         <!-- Full Name -->
-                        <input type="text"
-                               name="name"
-                               placeholder="Full Name"
-                               required
-                               pattern="[A-Za-z\s]{3,50}"
-                               title="Name should contain only letters and spaces (3–50 characters)">
+                        <input type="text" id="full_name" name="name" placeholder="Full Name" required
+                            pattern="[A-Za-z\s]{3,50}"
+                            title="Name should contain only letters and spaces (3–50 characters)">
 
                         <!-- Username -->
-                        <input type="text"
-                               name="username"
-                               placeholder="Username"
-                               required
-                               minlength="4"
-                               maxlength="20"
-                               pattern="[a-zA-Z0-9_]+"
-                               title="Username can contain letters, numbers, and underscores only">
+                        <input type="text" id="username" name="username" placeholder="Username" required minlength="4"
+                            maxlength="20" pattern="[a-zA-Z0-9_]+"
+                            title="Username can contain letters, numbers, and underscores only (4-20 characters)">
 
                         <!-- Email -->
-                        <input type="email"
-                               name="email"
-                               placeholder="Email Address"
-                               required
-                               pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
-                               title="Enter a valid email address">
+                        <input type="email" id="email" name="email" placeholder="Email Address" required
+                            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                            title="Enter a valid email address">
 
                         <!-- Password -->
-                        <input type="password"
-                               name="password"
-                               placeholder="Password"
-                               required
-                               minlength="8"
-                               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                               title="Password must contain at least 8 characters, one uppercase letter, one lowercase letter, and one number">
+                        <input type="password" id="password" name="password" placeholder="Password" required
+                            minlength="8" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                            title="Password must contain at least 8 characters, one uppercase letter, one lowercase letter, and one number">
 
                         <!-- Phone -->
-                        <input type="tel"
-                               name="phone"
-                               placeholder="Phone Number"
-                               required
-                               maxlength="10"
-                               pattern="[6-9]{1}[0-9]{9}"
-                               title="Enter a valid 10-digit Indian mobile number">
+                        <input type="tel" id="phone" name="phone" placeholder="Phone Number" required maxlength="10"
+                            pattern="[6-9]{1}[0-9]{9}" title="Enter a valid 10-digit mobile number starting with 6-9">
 
                         <!-- Address -->
-                        <textarea name="address"
-                                  placeholder="Address"
-                                  required
-                                  minlength="10"
-                                  title="Address must be at least 10 characters long"></textarea>
+                        <textarea id="address" name="address" placeholder="Address" required minlength="10"
+                            title="Address must be at least 10 characters long"></textarea>
 
                         <!-- Specialization -->
-                        <input type="text"
-                               name="specialization"
-                               placeholder="Specialization (e.g., Yoga, Cardio, Strength)"
-                               required
-                               minlength="3"
-                               title="Specialization must be at least 3 characters long">
+                        <input type="text" id="specialization" name="specialization"
+                            placeholder="Specialization (e.g., Yoga, Cardio, Strength)" required minlength="3"
+                            title="Specialization must be at least 3 characters long">
 
                         <!-- Experience -->
-                        <input type="number"
-                               name="experience"
-                               placeholder="Experience (Years)"
-                               required
-                               min="0"
-                               max="50"
-                               title="Experience must be between 0 and 50 years">
+                        <input type="number" id="experience" name="experience" placeholder="Experience (Years)" required
+                            min="0" max="50" title="Experience must be between 0 and 50 years">
 
                         <!-- Bio -->
-                        <textarea name="bio"
-                                  placeholder="Short Bio"
-                                  required
-                                  minlength="20"
-                                  title="Bio must be at least 20 characters long"></textarea>
+                        <textarea id="bio" name="bio" placeholder="Short Bio" required minlength="20"
+                            title="Bio must be at least 20 characters long"></textarea>
 
                         <!-- Profile Picture -->
-                        <label for="profile_picture"
-                               style="color: #7a7a7a; display: block; margin-bottom: 10px;">
+                        <label for="profile_picture" style="color: #7a7a7a; display: block; margin-bottom: 10px;">
                             Profile Picture (Optional)
                         </label>
 
-                        <input type="file"
-                               name="profile_picture"
-                               id="profile_picture"
-                               accept="image/png, image/jpeg, image/jpg"
-                               style="margin-bottom: 20px; padding: 10px; width: 100%; border: 1px solid #e1e1e1;"
-                               title="Only JPG, JPEG, and PNG images are allowed">
+                        <input type="file" name="profile_picture" id="profile_picture"
+                            accept="image/png, image/jpeg, image/jpg"
+                            style="margin-bottom: 20px; padding: 10px; width: 100%; border: 1px solid #e1e1e1;"
+                            title="Only JPG, JPEG, and PNG images are allowed">
 
                         <button type="submit" class="site-btn">
                             Register as Trainer
