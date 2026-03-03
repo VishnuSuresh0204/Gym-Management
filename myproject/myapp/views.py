@@ -241,8 +241,36 @@ def admin_approve_guest(request):
 
 def admin_view_attendance(request):
     if request.user.is_authenticated and request.user.user_type == 'admin':
-        attendance = Attendance.objects.all().order_by('-date', '-time_in')
-        return render(request, 'ADMIN/attendance.html', {'attendance_records': attendance})
+        selected_date_str = request.GET.get('date', date.today().strftime('%Y-%m-%d'))
+        try:
+            selected_date = datetime.strptime(selected_date_str, '%Y-%m-%d').date()
+        except ValueError:
+            selected_date = date.today()
+            selected_date_str = selected_date.strftime('%Y-%m-%d')
+
+        # Get all booked slots for this date
+        schedules = TimeSlot.objects.filter(date=selected_date, status='booked').order_by('start_time')
+        
+        attendance_records = []
+        now = datetime.now()
+        
+        for slot in schedules:
+            is_present = Attendance.objects.filter(login=slot.user.login, date=selected_date).exists()
+            status = "Present" if is_present else ("Absent" if datetime.combine(selected_date, slot.start_time) < now else "Pending")
+            
+            attendance_records.append({
+                'user': slot.user.name,
+                'trainer': slot.trainer.name,
+                'time_in': slot.start_time,
+                'time_out': slot.end_time,
+                'status': status,
+                'date': selected_date
+            })
+            
+        return render(request, 'ADMIN/attendance.html', {
+            'attendance_records': attendance_records,
+            'selected_date': selected_date_str
+        })
     return redirect('/login/')
 
 def admin_manage_products(request):
@@ -631,8 +659,35 @@ def user_view_profile(request):
 def user_view_attendance(request):
     if 'user_id' in request.session:
         user = UserProfile.objects.get(id=request.session['user_id'])
-        attendance = Attendance.objects.filter(login=user.login).order_by('-date')
-        return render(request, 'USER/attendance.html', {'attendance_records': attendance})
+        selected_date_str = request.GET.get('date', date.today().strftime('%Y-%m-%d'))
+        try:
+            selected_date = datetime.strptime(selected_date_str, '%Y-%m-%d').date()
+        except ValueError:
+            selected_date = date.today()
+            selected_date_str = selected_date.strftime('%Y-%m-%d')
+
+        # Get user's booked slots for this date
+        schedules = TimeSlot.objects.filter(user=user, date=selected_date, status='booked').order_by('start_time')
+        
+        attendance_records = []
+        now = datetime.now()
+
+        for slot in schedules:
+            is_present = Attendance.objects.filter(login=user.login, date=selected_date).exists()
+            status = "Present" if is_present else ("Absent" if datetime.combine(selected_date, slot.start_time) < now else "Pending")
+            
+            attendance_records.append({
+                'trainer': slot.trainer.name,
+                'time_in': slot.start_time,
+                'time_out': slot.end_time,
+                'status': status,
+                'date': selected_date
+            })
+
+        return render(request, 'USER/attendance.html', {
+            'attendance_records': attendance_records,
+            'selected_date': selected_date_str
+        })
     return redirect('/login/')
 
 def user_view_products(request):
@@ -757,18 +812,36 @@ def user_view_my_schedules(request):
     if 'user_id' in request.session:
         user = UserProfile.objects.get(id=request.session['user_id'])
         # Get schedules for this user
-        schedules = TimeSlot.objects.filter(user=user).order_by('-date', '-start_time')
+        schedules_list = TimeSlot.objects.filter(user=user).order_by('-date', '-start_time')
         
-        # Check if attendance already marked today
-        today = date.today()
-        now_time = datetime.now().time()
-        already_marked = Attendance.objects.filter(login=user.login, date=today).exists()
+        # Get current time adjusted to timezone
+        now_dt = timezone.localtime(timezone.now())
+        today = now_dt.date()
+        now_time_str = now_dt.strftime("%H:%M")
         
+        # Add dynamic attributes to each schedule object for the template
+        for schedule in schedules_list:
+            # Check if attendance already marked today
+            # (Note: We use global marking per day as per current model design)
+            schedule.already_marked = Attendance.objects.filter(login=user.login, date=today).exists()
+            
+            # Date check
+            schedule.is_today = (schedule.date == today)
+            
+            # Time window check
+            if schedule.start_time and schedule.end_time:
+                start_str = schedule.start_time.strftime("%H:%M")
+                end_str = schedule.end_time.strftime("%H:%M")
+                schedule.in_window = (now_time_str >= start_str and now_time_str <= end_str)
+                schedule.is_early = (now_time_str < start_str)
+            else:
+                schedule.in_window = False
+                schedule.is_early = False
+
         return render(request, 'USER/my_schedules.html', {
-            'schedules': schedules, 
+            'schedules': schedules_list, 
             'today_val': today,
-            'now_time': now_time,
-            'already_marked_today': already_marked
+            'now_time': now_dt.time(),
         })
     return redirect('/login/')
 
@@ -790,7 +863,9 @@ def user_mark_attendance(request):
             elif schedule.date != today:
                 messages.error(request, 'You can only mark attendance for today\'s schedule.')
             elif now < schedule.start_time:
-                messages.error(request, f'You can only mark attendance after the scheduled start time ({schedule.start_time.strftime("%I:%M %p")}).')
+                messages.error(request, f'Too early! You can mark attendance starting from {schedule.start_time.strftime("%I:%M %p")}.')
+            elif now > schedule.end_time:
+                messages.error(request, f'Too late! The attendance window for this schedule closed at {schedule.end_time.strftime("%I:%M %p")}.')
             else:
                 Attendance.objects.create(
                     login=user.login,
