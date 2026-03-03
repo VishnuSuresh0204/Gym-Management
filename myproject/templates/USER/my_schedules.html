@@ -54,7 +54,7 @@
                                 <td>{{ forloop.counter }}</td>
                                 <td>{{ schedule.trainer.name }}</td>
 
-                                <!-- ✅ AM / PM TIME FORMAT -->
+                                <!-- ? AM / PM TIME FORMAT -->
                                 <td>
                                     {{ schedule.start_time|time:"h:i A" }}
                                     -
@@ -70,29 +70,26 @@
                                 </td>
 
                                 <td>
-                                    {% if schedule.date == today_val %}
-                                    {% if already_marked_today %}
-                                    <span class="badge badge-success">Attendance Marked</span>
+                                    {% if schedule.is_today %}
+                                        {% if schedule.already_marked %}
+                                            <span class="badge badge-success">Attendance Marked</span>
+                                        {% elif schedule.in_window %}
+                                            <form method="POST" action="/user_mark_attendance/">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="schedule_id" value="{{ schedule.id }}">
+                                                <button type="submit" class="btn btn-sm btn-success">Mark Attendance</button>
+                                            </form>
+                                        {% elif schedule.is_early %}
+                                            <span class="text-info">
+                                                <i class="fa fa-clock-o"></i> Available after {{ schedule.start_time|time:"h:i A" }}
+                                            </span>
+                                        {% else %}
+                                            <span class="text-danger">
+                                                <i class="fa fa-times-circle"></i> Window Closed ({{ schedule.end_time|time:"h:i A" }})
+                                            </span>
+                                        {% endif %}
                                     {% else %}
-                                    {% if now_time >= schedule.start_time %}
-                                    <form method="POST" action="/user_mark_attendance/">
-                                        {% csrf_token %}
-                                        <input type="hidden" name="schedule_id" value="{{ schedule.id }}">
-                                        <button type="submit" class="btn btn-sm btn-success">
-                                            Mark Attendance
-                                        </button>
-                                    </form>
-                                    {% else %}
-                                    <span class="text-info">
-                                        <i class="fa fa-clock-o"></i>
-                                        Available after {{ schedule.start_time|time:"h:i A" }}
-                                    </span>
-                                    {% endif %}
-                                    {% endif %}
-                                    {% else %}
-                                    <span class="text-muted">
-                                        Available on {{ schedule.date|date:"d M" }}
-                                    </span>
+                                        <span class="text-muted">Available on {{ schedule.date|date:"d M" }}</span>
                                     {% endif %}
                                 </td>
                             </tr>
