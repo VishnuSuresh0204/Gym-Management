@@ -1,0 +1,56 @@
+{% extends 'ADMIN/commen.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg" data-setbg="{% static 'img/breadcrumb-bg.jpg' %}">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>User Feedback</h2>
+                    <div class="bt-option">
+                        <a href="/admin_home/">Home</a>
+                        <span>Feedback</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+<!-- Feedback Section Begin -->
+<section class="contact-section spad">
+    <div class="container">
+        <div class="section-title contact-title mb-4">
+            <span>Management</span>
+            <h2>User Feedback</h2>
+        </div>
+
+        <div class="row g-4">
+            {% for feedback in feedbacks %}
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-1">{{ feedback.subject }}</h5>
+                        <small>From: {{ feedback.user.name }} | {{ feedback.created_at|date:"M d, Y h:i A" }}</small>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ feedback.message }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-lg-12">
+                <div class="alert alert-info text-center">
+                    No feedback received yet.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- Feedback Section End -->
+
+{% endblock %}

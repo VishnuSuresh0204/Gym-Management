@@ -1,0 +1,97 @@
+{% extends 'TRAINER/commen.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Breadcrumb Section -->
+<section class="breadcrumb-section set-bg" data-setbg="{% static 'img/breadcrumb-bg.jpg' %}">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>Schedule Management</h2>
+                    <div class="bt-option">
+                        <a href="/trainer_home/">Home</a>
+                        <span>Schedules</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Schedule Section -->
+<section class="contact-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <!-- Heading -->
+                <div class="section-title contact-title mb-4">
+                    <h2 class="text-white">TIME SCHEDULES</h2>
+                    <a href="/trainer_create_schedule/" class="site-btn mt-2">Assign Schedule to User</a>
+                </div>
+
+                <!-- Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Schedule Table -->
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover table-bordered text-white">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>User</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for schedule in schedules %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ schedule.user.name }}</td>
+                                <td>{{ schedule.start_time|time:"H:i" }}</td>
+                                <td>{{ schedule.end_time|time:"H:i" }}</td>
+                                <td>
+                                    <!-- Edit Time Form -->
+                                    <form method="POST" action="/trainer_edit_schedule/" style="display:inline-flex; gap:5px;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="schedule_id" value="{{ schedule.id }}">
+                                        {% comment %} <input type="time" name="start_time" value="{{ schedule.start_time|time:'H:i' }}" required class="form-control form-control-sm">
+                                        <input type="time" name="end_time" value="{{ schedule.end_time|time:'H:i' }}" required class="form-control form-control-sm"> {% endcomment %}
+                                        <button type="submit" class="btn btn-sm btn-warning">Update</button>
+                                    </form>
+
+                                    <!-- Delete Schedule Form -->
+                                    <form method="POST" action="/trainer_delete_schedule/" style="display:inline;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="schedule_id" value="{{ schedule.id }}">
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this schedule?');">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No schedules assigned yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

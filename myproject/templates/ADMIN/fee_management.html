@@ -1,0 +1,95 @@
+{% extends 'ADMIN/commen.html' %}
+{% load static %}
+{% block content %}
+
+<section class="breadcrumb-section set-bg" data-setbg="{% static 'img/breadcrumb-bg.jpg' %}">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>Fee Management</h2>
+                    <div class="bt-option">
+                        <a href="/admin_home/">Home</a>
+                        <span>Fees</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title contact-title">
+                    <h2 class="text-white">ALL MEMBER FEES</h2>
+                </div>
+
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover table-bordered">
+                        <thead>
+                            <tr class="text-white">
+                                <th>#</th>
+                                <th>Member</th>
+                                <th>Package</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-white">
+                            {% for fee in fees %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ fee.user.name }}</td>
+                                <td>{{ fee.package.name }}</td>
+                                <td>{{ fee.due_date|date:"d M Y" }}</td>
+                                <td>
+                                    {% if fee.payment_status == 'paid' %}
+                                    <span class="badge badge-success">Paid</span>
+                                    {% elif fee.payment_status == 'overdue' %}
+                                    <span class="badge badge-danger">Overdue</span>
+                                    {% else %}
+                                    <span class="badge badge-warning">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if fee.payment_status == 'overdue' and fee.user.is_approved %}
+                                    <form method="POST" action="/admin_block_overdue_user/" style="display:inline;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="user_id" value="{{ fee.user.id }}">
+                                        <button type="submit" class="btn btn-sm btn-danger">Block User</button>
+                                    </form>
+                                    {% elif not fee.user.is_approved %}
+                                    <span class="badge badge-secondary">Blocked</span>
+                                    {% else %}
+                                    <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No fee records found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

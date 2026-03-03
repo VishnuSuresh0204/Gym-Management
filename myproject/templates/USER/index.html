@@ -1,0 +1,70 @@
+{% extends 'USER/commen.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hs-slider owl-carousel">
+        <div class="hs-item set-bg" data-setbg="/static/img/hero/hero-1.jpg">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 offset-lg-6">
+                        <div class="hi-text">
+                            <span>Welcome Back</span>
+                            <h1>Member <strong>{{ user.name }}</strong></h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="choseus-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title">
+                    <span>Member Dashboard</span>
+                    <h2>Your Fitness Journey</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-sm-6">
+                <div class="cs-item text-center">
+                    <h4>My Profile</h4>
+                    <p>Update your personal information.</p>
+                    <a href="/user_view_profile/" class="primary-btn mt-3">View Profile</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-6">
+                <div class="cs-item text-center">
+                    <h4>Attendance</h4>
+                    <p>Mark and view your workout logs.</p>
+                    <a href="/user_view_attendance/" class="primary-btn mt-3">View Logs</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-6">
+                <div class="cs-item text-center">
+                    <h4>Shop</h4>
+                    <p>Explore gym products and supplements.</p>
+                    <a href="/user_view_products/" class="primary-btn mt-3">View Products</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="banner-section set-bg" data-setbg="/static/img/banner-bg.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="bs-text">
+                    <h2>Stay consistent, stay healthy</h2>
+                    <div class="bt-tips">Keep track of your diet and workout videos from your dashboard.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

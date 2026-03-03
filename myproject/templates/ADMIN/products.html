@@ -1,0 +1,99 @@
+{% extends 'ADMIN/commen.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg" data-setbg="/static/img/breadcrumb-bg.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>Product Management</h2>
+                    <div class="bt-option">
+                        <a href="/admin_home/">Home</a>
+                        <span>Products</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+<!-- Products Section Begin -->
+<section class="contact-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title contact-title">
+                    <span>Management</span>
+                    <h2>ALL PRODUCTS</h2>
+                </div>
+
+                <div class="mb-4">
+                    <a href="/admin_add_product/" class="btn btn-primary site-btn">Add New Product</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in products %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    {% if product.image %}
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                                        style="width: 60px; height: 60px; object-fit: cover;">
+                                    {% else %}
+                                    <span>No image</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ product.name }}</td>
+                                <td>{{ product.description|truncatewords:10 }}</td>
+                                <td>₹{{ product.price }}</td>
+                                <td>{{ product.stock }}</td>
+                                <td>
+                                    {% if product.is_available %}
+                                    <span class="badge badge-success">Available</span>
+                                    {% else %}
+                                    <span class="badge badge-danger">Unavailable</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="/admin_edit_product/{{ product.id }}/"
+                                        class="btn btn-sm btn-warning">Edit</a>
+                                    <form method="POST" action="/admin_delete_product/" style="display:inline;"
+                                        onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="8" class="text-center">No products found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Products Section End -->
+
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'USER/commen.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg" data-setbg="/static/img/breadcrumb-bg.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>My Profile</h2>
+                    <div class="bt-option">
+                        <a href="/user_home/">Home</a>
+                        <span>Profile</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+<!-- Profile Section Begin -->
+<section class="contact-section spad">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="section-title contact-title">
+                    <span>Profile</span>
+                    <h2>USER PROFILE</h2>
+                </div>
+
+                <div class="leave-comment">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <input type="text" name="name" value="{{ user.name }}" placeholder="Full Name" required>
+
+                        <input type="email" value="{{ user.email }}" placeholder="Email Address" readonly>
+
+                        <input type="text" name="phone" value="{{ user.phone }}" placeholder="Phone Number" required>
+
+                        <textarea name="address" placeholder="Address" required>{{ user.address }}</textarea>
+
+                        <div class="form-group">
+                            <label for="profile_picture">Profile Picture</label>
+                            {% if user.profile_picture %}
+                            <div class="mb-2">
+                                <img src="{{ user.profile_picture.url }}" alt="Profile"
+                                    style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+                            </div>
+                            {% endif %}
+                            <input type="file" name="profile_picture" id="profile_picture" class="form-control"
+                                accept="image/*">
+                        </div>
+
+                        <button type="submit" class="site-btn">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Profile Section End -->
+
+{% endblock %}

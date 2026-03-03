@@ -1,0 +1,86 @@
+{% extends 'USER/commen.html' %}
+{% load static %}
+{% block content %}
+
+<section class="breadcrumb-section set-bg" data-setbg="/static/img/breadcrumb-bg.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>Checkout</h2>
+                    <div class="bt-option">
+                        <a href="/user_home/">Home</a>
+                        <span>Payment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section spad">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="section-title contact-title">
+                    <span>Secure Payment</span>
+                    <h2>COMPLETE YOUR PURCHASE</h2>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-dark text-white">Order Summary</div>
+                            <div class="card-body">
+                                <h5>{{ product.name }}</h5>
+                                <p>Quantity: {{ quantity }}</p>
+                                <p>Price per unit: ₹{{ product.price }}</p>
+                                <hr>
+                                <h4>Total: ₹{{ total_price }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leave-comment">
+                    <form method="POST" action="/user_pay_proceed/">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <input type="hidden" name="quantity" value="{{ quantity }}">
+                        <input type="hidden" name="amount" value="{{ total_price }}">
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <h5>Payment Method</h5>
+                                <div class="form-group">
+                                    <select name="payment_method" class="form-control" required>
+                                        <option value="card">Credit/Debit Card</option>
+                                        <option value="upi">UPI</option>
+                                        <option value="netbanking">Net Banking</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <input type="text" placeholder="Card/UPI Number" required>
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="text" placeholder="Name on Card" required>
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="text" placeholder="Expiry (MM/YY)" required>
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="text" placeholder="CVV" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="site-btn">Pay ₹{{ total_price }}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

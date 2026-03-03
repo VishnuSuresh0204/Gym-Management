@@ -1,0 +1,38 @@
+{% extends 'GUEST/commen.html' %}
+{% load static %}
+{% block content %}
+
+<section class="breadcrumb-section set-bg" data-setbg="/static/img/breadcrumb-bg.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>Welcome</h2>
+                    <div class="bt-option">
+                        <a href="/guest_home/">Home</a>
+                        <span>Success</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section spad text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="alert alert-success" role="alert">
+                    <h4 class="alert-heading">Welcome to the Club!</h4>
+                    <p>Your membership for <strong>{{ package.name }}</strong> has been activated successfully.</p>
+                    <p>Please visit the gym to collect your ID card.</p>
+                    <hr>
+                    <p class="mb-0">Amount Paid: ₹{{ package.price }}</p>
+                </div>
+                <a href="/guest_view_packages/" class="primary-btn">View Packages</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

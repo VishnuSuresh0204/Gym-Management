@@ -1,0 +1,72 @@
+{% extends 'MEMBER/commen.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg" data-setbg="/static/img/breadcrumb-bg.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>My Diet Plans</h2>
+                    <div class="bt-option">
+                        <a href="/user_home/">Home</a>
+                        <span>Diet Plans</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+<!-- Diet Section Begin -->
+<section class="contact-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title contact-title">
+                    <span>Nutrition</span>
+                    <h2>MY DIET CHARTS</h2>
+                </div>
+
+                <div class="row">
+                    {% for diet in diet_charts %}
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5>{{ diet.title }}</h5>
+                                <small>By: {{ diet.trainer.name }}</small>
+                            </div>
+                            <div class="card-body">
+                                <h6>Meal Plan:</h6>
+                                <pre style="white-space: pre-wrap; font-family: inherit;">{{ diet.meal_plan }}</pre>
+
+                                {% if diet.description %}
+                                <hr>
+                                <h6>Description:</h6>
+                                <p>{{ diet.description }}</p>
+                                {% endif %}
+
+                                {% if diet.calories %}
+                                <p><strong>Target Calories:</strong> {{ diet.calories }} kcal</p>
+                                {% endif %}
+                            </div>
+                            <div class="card-footer text-muted">
+                                Created on: {{ diet.created_at|date:"M d, Y" }}
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-lg-12">
+                        <p class="text-center">No diet plans assigned yet</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Diet Section End -->
+
+{% endblock %}

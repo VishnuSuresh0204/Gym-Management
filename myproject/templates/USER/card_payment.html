@@ -1,0 +1,110 @@
+{% extends 'USER/commen.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg" data-setbg="{% static 'img/breadcrumb-bg.jpg' %}">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>Card Payment</h2>
+                    <div class="bt-option">
+                        <a href="/user_home/">Home</a>
+                        <a href="/user_view_products/">Products</a>
+                        <span>Payment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+<!-- Payment Section Begin -->
+<section class="contact-section spad">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <!-- Order Summary -->
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">Order Summary</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>{{ booking.product.name }}</h5>
+                                <p class="text-muted">{{ booking.product.description|truncatewords:20 }}</p>
+                                <p>Quantity: <strong>{{ booking.quantity }}</strong></p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <h4 class="text-primary">₹{{ booking.total_price }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Payment Form -->
+                <div class="section-title contact-title text-dark mb-3">
+                    <span class="text-dark">Secure</span>
+                    <h2 class="text-dark">CARD PAYMENT</h2>
+                </div>
+
+                <div class="leave-comment">
+                    <form method="POST" action="/user_process_payment/">
+                        {% csrf_token %}
+
+                        <!-- Cardholder Name -->
+                        <div class="form-group mb-3">
+                            <label class="text-dark">Cardholder Name</label>
+                            <input type="text" name="card_holder" class="form-control"
+                                   placeholder="Name on Card" pattern="[A-Za-z\s]+" required>
+                        </div>
+
+                        <!-- Card Number -->
+                        <div class="form-group mb-3">
+                            <label class="text-dark">Card Number</label>
+                            <input type="text" name="card_number" class="form-control"
+                                   placeholder="1234 5678 9012 3456" pattern="\d{16}" maxlength="16" required>
+                            <small class="form-text text-muted">Enter 16-digit card number</small>
+                        </div>
+
+                        <!-- Expiry Date -->
+                        <div class="form-group mb-3">
+                            <label class="text-dark">Expiry Date (MM/YY)</label>
+                            <input type="text" name="expiry_date" class="form-control"
+                                   placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/\d{2}" required>
+                            <small class="form-text text-muted">Enter expiry date in MM/YY format</small>
+                        </div>
+
+                        <!-- CVV -->
+                        <div class="form-group mb-3">
+                            <label class="text-dark">CVV</label>
+                            <input type="password" name="cvv" class="form-control"
+                                   placeholder="123" pattern="\d{3}" maxlength="3" required>
+                            <small class="form-text text-muted">3 digits</small>
+                        </div>
+
+                        <!-- Payment Button -->
+                        <div class="text-center">
+                            <button type="submit" class="site-btn btn-lg">
+                                <i class="fa fa-lock"></i> Pay ₹{{ booking.total_price }}
+                            </button>
+                            <a href="/user_view_products/" class="btn btn-secondary ml-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Security Notice -->
+                <div class="alert alert-info mt-3">
+                    <i class="fa fa-shield"></i> Your payment information is secure and encrypted.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Payment Section End -->
+
+{% endblock %}

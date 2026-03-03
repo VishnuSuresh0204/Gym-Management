@@ -1,0 +1,93 @@
+{% extends 'TRAINER/commen.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg"
+         data-setbg="{% static 'img/breadcrumb-bg.jpg' %}">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>Add Diet Plan</h2>
+                    <div class="bt-option">
+                        <a href="/trainer_home/">Home</a>
+                        <span>Add Diet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+<!-- Add Diet Section Begin -->
+<section class="contact-section spad">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="section-title contact-title text-white">
+                    <span class="text-white">Diet Plan</span>
+                    <h2 class="text-white">CREATE DIET PLAN</h2>
+                </div>
+
+                <div class="leave-comment">
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="user_id">Select User</label>
+                            <select name="user_id" id="user_id"
+                                    class="form-control" required>
+                                <option value="">-- Select User --</option>
+                                {% for user in users %}
+                                    <option value="{{ user.id }}">
+                                        {{ user.name }} ({{ user.email }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- WHITE LABEL -->
+                        <div class="form-group">
+                            <label class="text-white">Diet Plan Title</label>
+                            <input type="text" name="title"
+                                   class="form-control"
+                                   placeholder="Enter diet plan title"
+                                   required>
+                        </div>
+
+                        <!-- WHITE LABEL -->
+                        <div class="form-group">
+                            <label class="text-white">Meal Plan Details</label>
+                            <textarea name="meal_plan"
+                                      class="form-control"
+                                      rows="10"
+                                      placeholder="Example:
+Breakfast: Oats with fruits
+Lunch: Grilled chicken with vegetables
+Dinner: Fish with salad"
+                                      required></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="site-btn">
+                                Create Diet Plan
+                            </button>
+                            <a href="/trainer_home/"
+                               class="btn btn-secondary ml-2">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Add Diet Section End -->
+
+{% endblock %}

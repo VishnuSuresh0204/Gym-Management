@@ -1,0 +1,70 @@
+{% extends 'TRAINER/commen.html' %}
+{% load static %}
+{% block content %}
+
+<section class="breadcrumb-section set-bg" data-setbg="{% static 'img/breadcrumb-bg.jpg' %}">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>User Fee Monitoring</h2>
+                    <div class="bt-option">
+                        <a href="/trainer_home/">Home</a>
+                        <span>User Fees</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title contact-title">
+                    <h2 class="text-white">MEMBER FEE STATUS</h2>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover table-bordered">
+                        <thead>
+                            <tr class="text-white">
+                                <th>#</th>
+                                <th>Member</th>
+                                <th>Package</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-white">
+                            {% for fee in fees %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ fee.user.name }}<br><small class="text-muted">{{ fee.user.email }}</small></td>
+                                <td>{{ fee.package.name }}</td>
+                                <td>{{ fee.due_date|date:"d M Y" }}</td>
+                                <td>
+                                    {% if fee.payment_status == 'paid' %}
+                                    <span class="badge badge-success">Paid</span>
+                                    {% elif fee.payment_status == 'overdue' %}
+                                    <span class="badge badge-danger">Overdue</span>
+                                    {% else %}
+                                    <span class="badge badge-warning">Pending</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No fee records found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
