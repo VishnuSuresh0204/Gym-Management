@@ -38,46 +38,48 @@
 
                         <!-- Product Name -->
                         <div class="form-group">
-                            <label class="text-white">Product Name</label>
-                            <input type="text" name="name" class="form-control"
-                                   value="{{ product.name }}" required>
+                            <label class="text-white" for="product_name">Product Name</label>
+                            <input type="text" name="name" id="product_name" class="form-control"
+                                value="{{ product.name }}" required pattern="[A-Za-z0-9\s-]{3,50}"
+                                title="Product name must be 3-50 characters">
                         </div>
 
                         <!-- Price -->
                         <div class="form-group">
-                            <label class="text-white">Price</label>
-                            <input type="number" step="0.01" name="price" class="form-control"
-                                   value="{{ product.price }}" required>
+                            <label class="text-white" for="price">Price</label>
+                            <input type="number" step="0.01" name="price" id="price" class="form-control"
+                                value="{{ product.price }}" required min="0" title="Price must be a positive number">
                         </div>
 
                         <!-- Stock -->
                         <div class="form-group">
-                            <label class="text-white">Stock Quantity</label>
-                            <input type="number" name="stock" class="form-control"
-                                   value="{{ product.stock }}" required>
+                            <label class="text-white" for="stock">Stock Quantity</label>
+                            <input type="number" name="stock" id="stock" class="form-control"
+                                value="{{ product.stock }}" required min="0" title="Stock cannot be negative">
                         </div>
 
                         <!-- Description -->
                         <div class="form-group">
-                            <label class="text-white">Product Description</label>
-                            <textarea name="description" class="form-control"
-                                      rows="4" required>{{ product.description }}</textarea>
+                            <label class="text-white" for="description">Product Description</label>
+                            <textarea name="description" id="description" class="form-control" rows="4" required
+                                minlength="10"
+                                title="Description must be at least 10 characters">{{ product.description }}</textarea>
                         </div>
 
                         <!-- Product Image -->
                         <div class="form-group">
-                            <label class="text-white">Product Image</label>
+                            <label class="text-white" for="image">Product Image</label>
 
                             {% if product.image %}
                             <div class="mb-2">
-                                <img src="{{ product.image.url }}"
-                                     alt="{{ product.name }}"
-                                     style="max-width: 200px; height: auto;">
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                                    style="max-width: 200px; height: auto;">
                                 <p class="text-muted">Current image</p>
                             </div>
                             {% endif %}
 
-                            <input type="file" name="image" class="form-control" accept="image/*">
+                            <input type="file" name="image" id="image" class="form-control"
+                                accept="image/png, image/jpeg, image/jpg" title="Images only">
                             <small class="form-text text-muted">
                                 Leave blank to keep current image
                             </small>
@@ -86,8 +88,8 @@
                         <!-- Availability -->
                         <div class="form-group">
                             <label class="text-white">
-                                <input type="checkbox" name="is_available"
-                                    {% if product.is_available %}checked{% endif %}>
+                                <input type="checkbox" name="is_available" {% if product.is_available %}checked{% endif
+                                    %}>
                                 Product is available
                             </label>
                         </div>

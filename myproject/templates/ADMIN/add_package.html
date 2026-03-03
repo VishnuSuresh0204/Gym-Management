@@ -35,15 +35,20 @@
                     <form method="POST">
                         {% csrf_token %}
 
-                        <input type="text" name="name" placeholder="Package Name" required>
+                        <input type="text" name="name" id="package_name" placeholder="Package Name" required
+                            pattern="[A-Za-z0-9\s-]{3,50}" title="Package name must be 3-50 characters">
 
-                        <input type="number" step="0.01" name="price" placeholder="Price" required>
+                        <input type="number" step="0.01" name="price" id="price" placeholder="Price" required min="0"
+                            title="Price must be a positive number">
 
-                        <input type="number" name="duration" placeholder="Duration (in months)" required>
+                        <input type="number" name="duration" id="duration" placeholder="Duration (in days)" required
+                            min="1" title="Duration must be at least 1 day">
 
-                        <textarea name="description" placeholder="Package Description" required></textarea>
+                        <textarea name="description" id="description" placeholder="Package Description" required
+                            minlength="10" title="Description must be at least 10 characters"></textarea>
 
-                        <textarea name="features" placeholder="Package Features (comma separated)" required></textarea>
+                        <textarea name="features" id="features" placeholder="Package Features (comma separated)"
+                            required minlength="5" title="Features must be at least 5 characters"></textarea>
 
                         <button type="submit" class="site-btn">Add Package</button>
                         <a href="/admin_manage_packages/" class="btn btn-secondary ml-2">Cancel</a>

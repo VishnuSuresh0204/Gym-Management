@@ -30,14 +30,27 @@
                     <h2>ATTENDANCE HISTORY</h2>
                 </div>
 
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <form method="GET" action="/admin_view_attendance/" class="d-flex align-items-end">
+                            <div class="form-group mb-0 mr-2">
+                                <label for="date" class="text-white">Filter by Date:</label>
+                                <input type="date" name="date" id="date" class="form-control" value="{{ selected_date }}">
+                            </div>
+                            <button type="submit" class="btn btn-primary primary-btn" style="padding: 10px 20px;">Filter</button>
+                        </form>
+                    </div>
+                </div>
+
                 <div class="table-responsive">
-                    <table class="table table-striped table-bordered">
+                    <table class="table table-striped table-bordered text-white">
                         <thead>
                             <tr>
                                 <th>#</th>
                                 <th>User</th>
+                                <th>Trainer</th>
                                 <th>Date</th>
-                                <th>Time In</th>
+                                <th>Time Slot</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
@@ -45,16 +58,23 @@
                             {% for record in attendance_records %}
                             <tr>
                                 <td>{{ forloop.counter }}</td>
-                                <td>{{ record.login.username }}</td>
+                                <td>{{ record.user }}</td>
+                                <td>{{ record.trainer }}</td>
                                 <td>{{ record.date|date:"M d, Y" }}</td>
-                                <td>{{ record.time_in|time:"h:i A" }}</td>
+                                <td>{{ record.time_in|time:"h:i A" }} - {{ record.time_out|time:"h:i A" }}</td>
                                 <td>
-                                    <span class="badge badge-success">Present</span>
+                                    {% if record.status == 'Present' %}
+                                        <span class="badge badge-success">Present</span>
+                                    {% elif record.status == 'Absent' %}
+                                        <span class="badge badge-danger">Absent</span>
+                                    {% else %}
+                                        <span class="badge badge-warning">Pending</span>
+                                    {% endif %}
                                 </td>
                             </tr>
                             {% empty %}
                             <tr>
-                                <td colspan="5" class="text-center">No attendance records found</td>
+                                <td colspan="6" class="text-center">No attendance records found for this date</td>
                             </tr>
                             {% endfor %}
                         </tbody>
