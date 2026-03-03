@@ -60,16 +60,20 @@
                             </div>
 
                             <div class="col-lg-6">
-                                <input type="text" placeholder="Card/UPI Number" required>
+                                <input type="text" name="card_number" id="card_number" placeholder="Card/UPI Number"
+                                    required pattern="\d{10,16}" maxlength="16" title="Enter 10-16 digit number">
                             </div>
                             <div class="col-lg-6">
-                                <input type="text" placeholder="Name on Card" required>
+                                <input type="text" name="card_holder" id="card_holder" placeholder="Name on Card"
+                                    required pattern="[A-Za-z\s]{3,50}" title="Name must be 3-50 characters">
                             </div>
                             <div class="col-lg-6">
-                                <input type="text" placeholder="Expiry (MM/YY)" required>
+                                <input type="text" name="expiry_date" id="expiry_date" placeholder="Expiry (MM/YY)"
+                                    required pattern="(0[1-9]|1[0-2])\/\d{2}" title="MM/YY format">
                             </div>
                             <div class="col-lg-6">
-                                <input type="text" placeholder="CVV" required>
+                                <input type="password" name="cvv" id="cvv" placeholder="CVV" required pattern="\d{3}"
+                                    maxlength="3" title="3 digits">
                             </div>
                         </div>
 

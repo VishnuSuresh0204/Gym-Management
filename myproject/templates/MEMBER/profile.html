@@ -34,13 +34,18 @@
                     <form method="POST" enctype="multipart/form-data">
                         {% csrf_token %}
 
-                        <input type="text" name="name" value="{{ user.name }}" placeholder="Full Name" required>
+                        <input type="text" name="name" id="full_name" value="{{ user.name }}" placeholder="Full Name"
+                            required pattern="[A-Za-z\s]{3,50}"
+                            title="Name should contain only letters and spaces (3-50 chars)">
 
                         <input type="email" value="{{ user.email }}" placeholder="Email Address" readonly>
 
-                        <input type="text" name="phone" value="{{ user.phone }}" placeholder="Phone Number" required>
+                        <input type="tel" name="phone" id="phone" value="{{ user.phone }}" placeholder="Phone Number"
+                            required maxlength="10" pattern="[6-9]{1}[0-9]{9}"
+                            title="Enter a valid 10-digit mobile number starting with 6-9">
 
-                        <textarea name="address" placeholder="Address" required>{{ user.address }}</textarea>
+                        <textarea name="address" id="address" placeholder="Address" required minlength="10"
+                            title="Address must be at least 10 characters long">{{ user.address }}</textarea>
 
                         <div class="form-group">
                             <label for="profile_picture">Profile Picture</label>
@@ -51,7 +56,7 @@
                             </div>
                             {% endif %}
                             <input type="file" name="profile_picture" id="profile_picture" class="form-control"
-                                accept="image/*">
+                                accept="image/png, image/jpeg, image/jpg" title="Images only">
                         </div>
 
                         <button type="submit" class="site-btn">Update Profile</button>

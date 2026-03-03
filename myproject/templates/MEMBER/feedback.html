@@ -34,9 +34,11 @@
                     <form method="POST">
                         {% csrf_token %}
 
-                        <input type="text" name="subject" placeholder="Subject" required>
+                        <input type="text" name="subject" id="subject" placeholder="Subject" required
+                            pattern="[A-Za-z0-9\s-]{3,100}" title="Subject must be 3-100 characters">
 
-                        <textarea name="message" placeholder="Your Message" rows="8" required></textarea>
+                        <textarea name="message" id="message" placeholder="Your Message" rows="8" required
+                            minlength="10" title="Message must be at least 10 characters long"></textarea>
 
                         <button type="submit" class="site-btn">Submit Feedback</button>
                     </form>
